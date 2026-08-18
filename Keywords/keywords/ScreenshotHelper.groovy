@@ -1,38 +1,16 @@
 package keywords
 
-import static com.kms.katalon.core.checkpoint.CheckpointFactory.findCheckpoint
-import static com.kms.katalon.core.testcase.TestCaseFactory.findTestCase
-import static com.kms.katalon.core.testdata.TestDataFactory.findTestData
-import static com.kms.katalon.core.testobject.ObjectRepository.findTestObject
-import static com.kms.katalon.core.testobject.ObjectRepository.findWindowsObject
-
 import com.kms.katalon.core.annotation.Keyword
-import com.kms.katalon.core.checkpoint.Checkpoint
-import com.kms.katalon.core.configuration.RunConfiguration
-import com.kms.katalon.core.cucumber.keyword.CucumberBuiltinKeywords as CucumberKW
-import com.kms.katalon.core.mobile.keyword.MobileBuiltInKeywords as Mobile
-import com.kms.katalon.core.model.FailureHandling
-import com.kms.katalon.core.testcase.TestCase
-import com.kms.katalon.core.testdata.TestData
-import com.kms.katalon.core.testobject.TestObject
-import com.kms.katalon.core.webservice.keyword.WSBuiltInKeywords as WS
-import com.kms.katalon.core.webui.keyword.WebUiBuiltInKeywords as WebUI
-import com.kms.katalon.core.windows.keyword.WindowsBuiltinKeywords as Windows
-import keywords.BaseConfiguration
-import internal.GlobalVariable
+import helpers.ScreenshotHelper as NewScreenshotHelper
 
+/**
+ * Legacy Adapter untuk Backward Compatibility.
+ * Mereferensikan ke arsitektur baru helpers.ScreenshotHelper.
+ */
 public class ScreenshotHelper {
 
-	private static String buildFolder(def config, String testCaseName) {
-		String full = "${config.projectPath}${config.screenshotPath}${testCaseName}/"
-		new File(full).mkdirs()
-		return full
-	}
-
-	@Keyword
-	static void takeScreenshotPath(String testCaseName, String filename) {
-		def config = BaseConfiguration.getBaseConfiguration()
-		String folder = buildFolder(config, testCaseName)
-		WebUI.takeScreenshot(folder + filename)
-	}
+    @Keyword
+    static void takeScreenshotPath(String testCaseName, String filename) {
+        NewScreenshotHelper.takeScreenshotPath(testCaseName, filename)
+    }
 }
