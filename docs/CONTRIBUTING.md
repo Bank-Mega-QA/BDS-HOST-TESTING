@@ -1,107 +1,79 @@
 # 🤝 Panduan Kontribusi (Contributing Guidelines)
 
-Terima kasih atas minat Anda untuk berkontribusi pada project **BDS Host Testing**! Dokumen ini berisi standar dan aturan main agar kode kita tetap rapi, mudah dibaca, dan minim konflik.
+Terima kasih atas kontribusi Anda pada project **BDS Host Testing**! Dokumen ini berisi standar dan aturan main agar kode automation kita tetap rapi, modular, dan minim konflik.
 
 ---
 
 ## 🌿 Git Workflow
 
-Kami menggunakan alur kerja standar Git. Mohon ikuti langkah-langkah berikut saat mengerjakan fitur atau perbaikan baru:
-
-1. **Pull Terbaru:** Selalu mulai dengan menarik data terbaru dari branch `main`.
+1. **Pull Terbaru:** Selalu mulai dengan menarik data terbaru dari branch `master` / `main`.
    ```bash
-   git checkout main
-   git pull origin main
+   git checkout master
+   git pull origin master
    ```
 
-2. **Buat Branch Baru:** Jangan coding langsung di `main`. Gunakan format nama branch:
-   - New Branch: `branch/nama-kamu` (Contoh: `branch/kiora`)
+2. **Buat Branch Fitur:** Gunakan format nama branch:
+   - Feature: `feature/nama-fitur` (Contoh: `feature/tarik-tunai-screen`)
+   - Bugfix: `fix/nama-issue` (Contoh: `fix/login-timeout-handling`)
    ```bash
-   git checkout -b branch/kiora
+   git checkout -b feature/tarik-tunai-screen
    ```
 
-3. **Commit:** Berikan pesan commit yang jelas.
-   - ✅ `Feat: Add validation for Login module`
-   - ✅ `Fix: Correct expected result on TC-021`
-   - ❌ `Update script`
+3. **Commit Messages Terstandarisasi:**
+   - ✅ `feat(screens): add TarikTunaiScreen Page Object Model`
+   - ✅ `fix(utils): improve safeClick JavaScript fallback on overlay`
+   - ✅ `docs(guide): update User Guide with new verification helpers`
+   - ❌ `update code`
 
-4. **Push & Pull Request:** Push branch Anda dan buat Pull Request (PR) di repository.
+4. **Push & Pull Request (PR):** Push branch Anda dan buat PR ke `master` dengan menyertakan deskripsi perubahan.
+
+---
+
+## 🏗️ Standar Modularitas Keywords (5-Layer Rules)
+
+Saat menambahkan kode baru ke folder `Keywords/`, pastikan ditempatkan pada layer yang tepat:
+
+- **`core/`**: Hanya untuk konfigurasi global dan daur hidup browser (`WebBaseConfig`, `AppManager`).
+- **`utils/`**: Helper teknis level rendah (manipulasi DOM, scrolling, wait, regex string). Tidak boleh bergantung pada Object Repository spesifik bisnis.
+- **`helpers/`**: Helper cross-cutting (Screenshot, Verification assertion, Modal popup, Generator data).
+- **`screens/`**: Seluruh alur bisnis dan TestObject diisolasi di sini menggunakan pola **Page Object Model (POM)**.
+- **`keywords/`**: Jangan menambahkan file baru di sini (khusus adapter legacy).
 
 ---
 
 ## 📝 Naming Convention (Standar Penamaan)
 
-Konsistensi penamaan adalah kunci kerapian project ini.
-
 ### 1. Test Cases (TC)
-
-Format: `[TIPE]-[LEVEL]-[MENU] - [DESKRIPSI]`
-
+Format: `[TIPE]-[LEVEL] - [MODUL] - [DESKRIPSI]`
 - **TIPE:** `P` (Positive), `N` (Negative)
-- **LEVEL:** `TC` (Test Case), `TS` (Test Suite)
-- **MENU:** Nama modul/menu yang dites (Kapital)
+- **LEVEL:** `TC` (Test Case)
 
 **Contoh:**
-- ✅ `P-TC-LOGIN - Login dengan Kredensial Valid`
-- ✅ `N-TC-LOGIN - Login dengan Password Salah`
-- ✅ `P-TC-DASHBOARD - Validasi Data Transaksi`
-- ❌ `Cek Login` (Terlalu umum)
+- ✅ `P-TC - Login - Valid`
+- ✅ `N-TC - Login - Invalid Password`
+- ✅ `P-TC - Tarik Tunai - Nominal Valid`
 
 ### 2. Object Repository (OR)
-
-Format: `[NO].[TIPE]-[NAMA]`
-
-Gunakan penomoran untuk mengurutkan elemen berdasarkan letaknya dari atas ke bawah halaman.
-
-- **TIPE:** `Button`, `Label`, `Input`, `Dropdown`, `Table`, `Link`
+Format: `[NO]. [TIPE]-[NAMA]`
+- **TIPE:** `Button`, `TextField`, `Text`, `Dropdown`, `Page`, `Modal`
 
 **Contoh:**
-- `01. Input - Username`
-- `02. Input - Password`
-- `03. Button - Login`
-- `04. Label - Error Message`
-
-### 3. Variables
-
-- **Local Variable:** camelCase → `nomorRekening`, `namaUser`
-- **Global Variable:** PascalCase diawali `G_` → `G_TimeoutDuration`, `G_BaseURL`
+- `01. TextField-Username`
+- `01. TextField-Password`
+- `01. Button-Login`
+- `02. Page-Dashboard`
 
 ---
 
-## 🚫 Coding Standards (Do's and Don'ts)
+## 🚫 Checklist Do's and Don'ts
 
-### ✅ DO (Lakukan)
-
-- **Gunakan Custom Keywords:** Gunakan Keywords yang sudah tersedia untuk logika yang berulang — jangan tulis ulang dari nol.
-- **Gunakan Template:** Awali setiap script TC dengan template setup yang ada di [User Guide](USER_GUIDE.md).
-- **Validasi:** Setiap aksi penting harus ada validasi (`WebUI.verifyElementVisible()` / `WebUI.verifyElementText()`).
-- **Data Dinamis:** Gunakan Global Variable untuk data kredensial (`G_PasswordLogin`) — jangan di-*hardcode* di dalam script.
-- **Gunakan WebUI Wait:** Gunakan `WebUI.waitForElementVisible()` untuk menunggu elemen sebelum berinteraksi.
-
-### ❌ DON'T (Jangan Lakukan)
-
-- **Hardcoded Sleep:** Hindari `Thread.sleep(5000)`. Gunakan `WebUI.waitForElementVisible()` atau `WebUI.waitForPageLoad()`.
-- **Duplicate Objects:** Jangan membuat object baru di Repository jika sudah pernah dibuat sebelumnya. Cari dulu!
-- **Sensitive Data:** Jangan pernah meng-commit password asli/production ke dalam Git.
-- **Direct Edit di `main`:** Selalu gunakan branch terpisah untuk setiap perubahan.
+| ✅ DO (Lakukan) | ❌ DON'T (Dilarang) |
+| :--- | :--- |
+| Gunakan `WaitUtil` / dynamic polling | Dilarang `WebUI.delay(X)` atau `Thread.sleep()` statis |
+| Gunakan Page Object di folder `screens/` | Dilarang menumpuk puluhan `WebUI.setText` di Test Case |
+| Gunakan `ScreenshotHelper.takeStepScreenshot()` | Dilarang hardcode direktori screenshot manual |
+| Gunakan `GlobalVariable` dari profile | Dilarang hardcode kredensial asli di script |
 
 ---
 
-## 🐛 Melaporkan Bug (Issue Reporting)
-
-Jika Anda menemukan bug pada Framework (bukan bug aplikasinya), silakan buat Issue dengan format:
-
-1. **Judul:** Deskriptif → *WebUI.verifyElementText gagal pada halaman Dashboard*
-2. **Langkah Reproduksi:** Step-by-step kejadian
-3. **Log Error:** Lampirkan log error dari Console Katalon
-4. **Environment:** OS, Versi Katalon, Versi Chrome
-
-👉 [Submit an Issue](https://github.com/Bank-Mega-QA/BDS-HOST-TESTING/issues)
-
----
-
-[⬅️ Kembali ke Halaman Utama](https://github.com/Bank-Mega-QA/BDS-HOST-TESTING/blob/main/README.md)
-
----
-
-*Internal use only. All content is confidential.*
+[⬅️ Kembali ke Halaman Utama](../README.md)

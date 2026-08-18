@@ -8,11 +8,11 @@ Dokumen ini menjelaskan langkah-langkah untuk mengatur lingkungan pengembangan (
 
 Sebelum melakukan instalasi, pastikan sistem operasi dan tools berikut sudah siap:
 
-| Tool | Versi | Deskripsi | Download |
+| Tool | Versi Rekomendasi | Deskripsi | Download |
 | :--- | :--- | :--- | :--- |
-| **Katalon Studio** | Latest | IDE utama untuk menjalankan automation test | [GitHub Releases](https://github.com/katalon-studio/katalon-studio/releases) |
-| **Google Chrome** | Latest | Browser utama untuk web testing | [Download Chrome](https://www.google.com/chrome/) |
-| **Git** | Latest | Untuk clone repository | [Download Git](https://git-scm.com/downloads) |
+| **Katalon Studio** | v9.x atau terbaru | IDE utama untuk automation test Katalon | [GitHub Releases](https://github.com/katalon-studio/katalon-studio/releases) |
+| **Google Chrome** | Latest (64-bit) | Browser utama untuk eksekusi WebUI | [Download Chrome](https://www.google.com/chrome/) |
+| **Git** | v2.30+ | Version control untuk clone & push repository | [Download Git](https://git-scm.com/downloads) |
 
 ---
 
@@ -26,151 +26,65 @@ Sebelum melakukan instalasi, pastikan sistem operasi dan tools berikut sudah sia
 2. Download versi **terbaru** sesuai OS kamu:
    - **Windows** → `Katalon_Studio_Windows_64-XX.X.X.zip`
    - **macOS (Apple Silicon)** → `Katalon.Studio.Arm64.dmg`
+   - **macOS (Intel)** → `Katalon.Studio.dmg`
 
-3. **Windows:** Extract file `.zip`, lalu jalankan `katalon.exe`
+3. **Windows:** Extract file `.zip`, lalu jalankan `katalon.exe`  
    **macOS:** Buka file `.dmg`, drag Katalon ke folder Applications
 
-4. Buka Katalon Studio, lalu **login** atau **buat akun** jika belum punya
-
-> 💡 Katalon Studio memerlukan koneksi internet untuk aktivasi lisensi pertama kali.
+4. Buka Katalon Studio, lalu **login** dengan akun Katalon Anda.
 
 ---
 
-### 2. Install Google Chrome
-
-Pastikan **Google Chrome** sudah terinstall dan dalam versi terbaru.
-
-👉 [Download Google Chrome](https://www.google.com/chrome/)
-
-> ⚠️ ChromeDriver dikelola otomatis oleh Katalon Studio — tidak perlu install manual.
-
----
-
-### 3. Clone Repository
-
-Pilih salah satu cara berikut:
-
-#### Menggunakan Git CLI
+### 2. Clone Repository
 
 ```bash
 git clone https://github.com/Bank-Mega-QA/BDS-HOST-TESTING.git
 cd BDS-HOST-TESTING
 ```
 
-#### Menggunakan GitHub Desktop
-
-1. Buka **GitHub Desktop**
-2. Klik **File → Clone Repository**
-3. Pilih tab **URL**, masukkan:
-   ```
-   https://github.com/Bank-Mega-QA/BDS-HOST-TESTING
-   ```
-4. Pilih folder tujuan, lalu klik **Clone**
-
 ---
 
-### 4. Buka Project di Katalon Studio
+### 3. Buka Project di Katalon Studio
 
 1. Buka **Katalon Studio**
 2. Klik **Open Project**
-3. Arahkan ke folder hasil clone `BDS-HOST-TESTING/`
-4. Klik **OK** — project akan otomatis ter-load
-
----
-
-### 5. Konfigurasi Browser
-
-1. Di Katalon Studio, buka **Project → Settings → Execution**
-2. Pada bagian **Default Execution**, pilih **Chrome**
-3. Klik **Apply and Close**
-
----
-
-### 6. Konfigurasi Desired Capabilities
-
-> 📝 *Bagian ini akan diisi oleh tim QA — coming soon.*
+3. Arahkan ke direktori hasil clone `BDS-HOST-TESTING/`
+4. Klik **OK** — project akan otomatis memuat library dan keywords.
 
 ---
 
 ## ⚙️ Konfigurasi Global Variable
 
-<details>
-<summary><strong>⚙️ Konfigurasi Global Variable (via Katalon UI)</strong></summary>
+Seluruh konfigurasi kredensial, URL server UAT, delay, dan timeout diatur pada file profile:  
+📂 `Profiles/default.glbl`
 
-Setelah project ter-load, buka **Profiles → default** di Katalon Studio dan sesuaikan nilai variabel berikut:
+| GlobalVariable | Tipe | Wajib? | Deskripsi | Default Value |
+| :--- | :---: | :---: | :--- | :--- |
+| `G_BaseURL` | String | Ya | URL Portal Web BDS (UAT / Staging) | `http://10.14.20.156:3000/bankmega` |
+| `G_Username_Staff` | String | Ya | Akun role Staff untuk transaksi | `UATSTAFF2` |
+| `G_Password_Staff` | String | Ya | Password role Staff | `Bankmega2*` |
+| `G_Username_SPV` | String | Opsional | Akun role Supervisor untuk approval | `""` |
+| `G_Password_SPV` | String | Opsional | Password role Supervisor | `""` |
+| `G_Delay_Duration` | Number | Ya | Durasi delay default (detik) | `2` |
+| `G_Timeout_Duration` | Number | Ya | Durasi timeout maksimal (detik) | `30` |
+| `G_Screenshot_Path` | String | Ya | Direktori dasar penyimpanan screenshot | `/Screenshot/` |
+| `G_Nominal_Disetor` | String | Opsional | Nominal uji untuk Setor Tunai | `1000000` |
+| `G_Nominal_Dikredit` | String | Opsional | Nominal uji untuk Debet / Tarik | `100000` |
+| `G_Remarks_Message` | String | Opsional | Catatan transaksi default | `Testing` |
 
-| GlobalVariable | Wajib? | Deskripsi | Contoh Value |
-| :--- | :---: | :--- | :--- |
-| *(coming soon)* | — | — | — |
-
-> 📝 *Konfigurasi ini akan diisi oleh tim QA.*
-
-</details>
-
-<details>
-<summary><strong>⚙️ Konfigurasi Global Variable (via Code Editor)</strong></summary>
-
-Global Variable juga dapat dikonfigurasi langsung melalui file profile.
-
-### 📂 Lokasi File
-
-```
-Profiles/default.glbl
-```
-
-### 📝 Langkah Edit Manual
-
-1. Buka project menggunakan VS Code, IntelliJ, atau code editor lainnya
-2. Buka file `Profiles/default.glbl`
-3. Sesuaikan nilai variabel yang diperlukan
-4. Save file
-
-### 🔄 Setelah Edit
-
-1. Buka kembali Katalon Studio
-2. Klik kanan project → **Refresh**, atau tekan:
-   ```
-   Windows : Ctrl + Shift + R
-   Mac     : Cmd  + Shift + R
-   ```
-3. Masuk ke **Profiles → default** dan pastikan semua variabel sudah muncul
-
-### ⚠️ Catatan Penting
-
-- Jangan mengubah struktur XML
-- Jangan menghapus `<defaultProfile>true</defaultProfile>`
-- Gunakan data *dummy* untuk repository — jangan push kredensial asli ke Git
-
-</details>
+> ⚠️ **Penting:** Jangan pernah mem-push password production nyata ke GitHub. Gunakan selalu kredensial UAT / Dummy data.
 
 ---
 
 ## ✅ Verifikasi Instalasi
 
-Jalankan salah satu Test Case sederhana untuk memastikan environment sudah berjalan:
+Jalankan Test Case Login untuk memastikan seluruh environment dan WebDriver berjalan dengan baik:
 
-1. Buka folder **Test Cases/** di panel kiri
-2. Klik kanan salah satu Test Case → **Run → Chrome**
-3. Jika browser terbuka dan test berjalan → ✅ instalasi berhasil!
-
----
-
-## 🆘 Troubleshooting
-
-| Masalah | Solusi |
-| :--- | :--- |
-| Katalon tidak bisa login | Pastikan koneksi internet aktif |
-| Chrome tidak terdeteksi | Update Chrome ke versi terbaru |
-| Project tidak ter-load | Pastikan folder clone lengkap dan tidak korup |
-| ChromeDriver error | Restart Katalon Studio dan coba lagi |
-| Global Variable kosong | Cek file `Profiles/default.glbl` dan refresh project |
+1. Di panel kiri, buka folder **Test Cases/Login/**
+2. Klik kanan **P-TC - Login - Valid** → **Run → Chrome**
+3. Katalon akan membuka Chrome, mengakses portal BDS, login, dan mengambil screenshot di folder `Screenshot/`.
+4. Jika test report berwarna **HIJAU (PASSED)** → ✅ Setup selesai dan siap digunakan!
 
 ---
 
-Butuh bantuan lebih lanjut? 👉 [Submit an Issue](https://github.com/Bank-Mega-QA/BDS-HOST-TESTING/issues)
-
-[⬅️ Kembali ke Halaman Utama](https://github.com/Bank-Mega-QA/BDS-HOST-TESTING/blob/main/README.md)
-
----
-
-*Internal use only. All content is confidential.*
+[⬅️ Kembali ke Halaman Utama](../README.md)
