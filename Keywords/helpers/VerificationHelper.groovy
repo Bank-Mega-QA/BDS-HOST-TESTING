@@ -37,6 +37,21 @@ public class VerificationHelper {
     }
 
     /**
+     * Memverifikasi bahwa sebuah elemen TIDAK muncul di DOM (misal: guard halaman dashboard pada negative login).
+     */
+    @Keyword
+    static boolean verifyElementNotPresent(TestObject to, String elementName = "Elemen Web", int timeout = 3) {
+        boolean notPresent = WaitUtil.waitForElementNotPresent(to, timeout)
+        if (notPresent) {
+            KeywordUtil.logInfo("✅ [PASS] ${elementName} dipastikan tidak muncul di layar.")
+            return true
+        } else {
+            KeywordUtil.markFailed("❌ [FAIL] ${elementName} SEHARUSNYA TIDAK MUNCUL, tetapi terdeteksi di layar!")
+            return false
+        }
+    }
+
+    /**
      * Memverifikasi teks pada elemen sesuai persis dengan expected text.
      */
     @Keyword

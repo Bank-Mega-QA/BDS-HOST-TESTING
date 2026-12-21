@@ -3,6 +3,7 @@ package helpers
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.Paths
+import java.util.concurrent.atomic.AtomicInteger
 import com.kms.katalon.core.annotation.Keyword
 import com.kms.katalon.core.configuration.RunConfiguration
 import com.kms.katalon.core.util.KeywordUtil
@@ -76,6 +77,23 @@ public class ScreenshotHelper {
     }
 
     /**
+     * Screenshot bernomor otomatis menggunakan counter bersama antar Screen Flow.
+     * Aman dipanggil walau directoryPath / counter null (screenshot dilewati).
+     *
+     * @param directoryPath Folder tujuan (dari getScreenshotDirectory)
+     * @param counter Counter urutan yang dibagikan Master ke setiap Screen Flow
+     * @param stepDescription Deskripsi langkah, contoh "Buka Web BDS"
+     */
+    @Keyword
+    static void takeCounterScreenshot(String directoryPath, AtomicInteger counter, String stepDescription = "") {
+        if (!directoryPath?.trim() || counter == null) {
+            KeywordUtil.logInfo("ℹ️ Screenshot '${stepDescription}' dilewati (directoryPath/counter kosong).")
+            return
+        }
+        takeStepScreenshot(directoryPath, counter.getAndIncrement(), stepDescription)
+    }
+
+    /**
      * Backward compatibility untuk script lama yang memanggil takeScreenshotPath(testCaseName, filename)
      */
     @Keyword
@@ -88,7 +106,9 @@ public class ScreenshotHelper {
 
     private static String sanitizePathPart(String text) {
         if (!text?.trim()) return ""
-        return text.replaceAll(/[\\\\/:*?"<>|]/, "-").replaceAll("\\s+", " ").trim()
+        String stripped = text.trim().replaceAll(/^[\/\\]+|[\/\\]+$/, "")
+        if (!stripped) return ""
+        return stripped.replaceAll(/[\\\\/:*?"<>|]/, "-").replaceAll("\\s+", " ").trim()
     }
 
     private static String resolveCurrentTestCaseName() {

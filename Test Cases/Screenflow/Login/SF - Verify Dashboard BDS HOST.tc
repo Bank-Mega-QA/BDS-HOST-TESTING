@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Screen Flow: verifikasi halaman Dashboard BDS HOST (header BDS dan menu sidebar utama), tangani pop-up Login Successfully jika muncul, lalu screenshot.</description>
+   <name>SF - Verify Dashboard BDS HOST</name>
+   <tag>Screenflow,Dashboard,BDS-HOST,Positive</tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>e7a9c1d3-6f8b-4c4e-9d12-3e4f5a6b7c81</testCaseGuid>
+   <variable>
+      <defaultValue>''</defaultValue>
+      <description>Folder screenshot dari Master</description>
+      <id>f8b0d2e4-7a9c-4d5f-8e23-4f5a6b7c8d91</id>
+      <masked>false</masked>
+      <name>screenshotDir</name>
+   </variable>
+   <variable>
+      <defaultValue>null</defaultValue>
+      <description>AtomicInteger counter urutan screenshot dari Master</description>
+      <id>a9c1e3f5-8b0d-4e6a-9f34-5a6b7c8d9e01</id>
+      <masked>false</masked>
+      <name>screenshotCounter</name>
+   </variable>
+</TestCaseEntity>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description></description>
+   <name>01. Header - BDS</name>
+   <tag></tag>
+   <elementGuidId>9a15d105-866b-45a4-80e9-babcc970aa6b</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//h2[normalize-space(.)='BDS']</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value></value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>true</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>h2</value>
+      <webElementGuid>586ea46a-c0a9-4f3e-8f7d-a9fa1f50039f</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>class</name>
+      <type>Main</type>
+      <value>font-bold text-xl ml-4 text-gray-800 dark:text-white font-serif font-black</value>
+      <webElementGuid>b5b53795-85b0-4154-a4d1-da3190343121</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>text</name>
+      <type>Main</type>
+      <value>BDS</value>
+      <webElementGuid>47a0a745-0f7f-490c-8645-6a31a98e52e5</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>/html[1]/body[@class=&quot;__variable_1e4310 __variable_c3aa02&quot;]/div[@class=&quot;flex h-screen bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100&quot;]/div[@class=&quot;flex flex-col bg-white dark:bg-gray-900 h-screen border-r border-gray-200 dark:border-gray-700 transition-all duration-300 overflow-x-hidden shadow-xl w-64&quot;]/div[@class=&quot;flex-1&quot;]/div[@class=&quot;relative flex items-center justify-between px-4 h-16 border-b border-gray-200 dark:border-gray-700&quot;]/div[@class=&quot;flex items-center&quot;]/h2[@class=&quot;font-bold text-xl ml-4 text-gray-800 dark:text-white font-serif font-black&quot;]</value>
+      <webElementGuid>6650a10e-f9c8-4997-8a9b-0ba1d4eec42c</webElementGuid>
+   </webElementProperties>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:neighbor</name>
+      <type>Main</type>
+      <value>(.//*[normalize-space(text()) and normalize-space(.)='`'])[1]/following::h2[1]</value>
+      <webElementGuid>591083be-cd78-4b3b-9ad6-5b2b50a63b9e</webElementGuid>
+   </webElementXpaths>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:neighbor</name>
+      <type>Main</type>
+      <value>(.//*[normalize-space(text()) and normalize-space(.)='Inquiry'])[1]/preceding::h2[1]</value>
+      <webElementGuid>f90a2245-4e25-4b53-a6a4-46d4525fa851</webElementGuid>
+   </webElementXpaths>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:neighbor</name>
+      <type>Main</type>
+      <value>(.//*[normalize-space(text()) and normalize-space(.)='Pengkinian Rekening'])[1]/preceding::h2[1]</value>
+      <webElementGuid>30960195-0479-497b-8351-1a58b9c4a39a</webElementGuid>
+   </webElementXpaths>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:neighbor</name>
+      <type>Main</type>
+      <value>//*/text()[normalize-space(.)='BDS']/parent::*</value>
+      <webElementGuid>150aff4b-e89f-49b2-a999-eaab219ebe2e</webElementGuid>
+   </webElementXpaths>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:position</name>
+      <type>Main</type>
+      <value>//h2</value>
+      <webElementGuid>3d6a5af2-74a7-4757-9a60-e4beb87b4d16</webElementGuid>
+   </webElementXpaths>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:customAttributes</name>
+      <type>Main</type>
+      <value>//h2[(text() = 'BDS' or . = 'BDS')]</value>
+      <webElementGuid>c784a395-cae1-40ca-9ad6-a36b80b49440</webElementGuid>
+   </webElementXpaths>
+</WebElementEntity>

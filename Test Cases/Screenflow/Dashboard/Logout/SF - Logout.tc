@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Screen Flow: verifikasi pop-up error login BDS HOST (default 'INVALID PASSWORD/ENCRYPTION ALGORITHM'), screenshot, lalu tutup pop-up dengan OK.</description>
+   <name>SF - Logout</name>
+   <tag>Screenflow,Negative,BDS-HOST,Login</tag>
+   <integratedEntity>
+      <productName>TESTOPS</productName>
+      <properties>
+         <entry>
+            <key>lastModifiedByName</key>
+            <value>Ningning</value>
+         </entry>
+         <entry>
+            <key>lastModifiedByUuid</key>
+            <value>4f05f5cf-846b-48a1-9601-b3a654832572</value>
+         </entry>
+      </properties>
+      <type>TESTCASE</type>
+   </integratedEntity>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>fb90de69-cb34-4972-8c55-bb1380369a49</testCaseGuid>
+   <variableLinks>
+      <testDataLinkId></testDataLinkId>
+      <type>DEFAULT</type>
+      <value></value>
+      <variableId>9a140ae8-2b29-45b3-aa13-fd4fa0b78aee</variableId>
+   </variableLinks>
+   <variableLinks>
+      <testDataLinkId></testDataLinkId>
+      <type>DEFAULT</type>
+      <value></value>
+      <variableId>716bfc0b-00f6-4e16-8414-0826275262ce</variableId>
+   </variableLinks>
+   <variableLinks>
+      <testDataLinkId></testDataLinkId>
+      <type>DEFAULT</type>
+      <value></value>
+      <variableId>88c2c492-0566-476c-bcf5-663577d8b940</variableId>
+   </variableLinks>
+   <variable>
+      <defaultValue>'INVALID PASSWORD/ENCRYPTION ALGORITHM'</defaultValue>
+      <description>Teks pesan error yang diharapkan (contains)</description>
+      <id>9a140ae8-2b29-45b3-aa13-fd4fa0b78aee</id>
+      <masked>false</masked>
+      <name>expectedMessage</name>
+   </variable>
+   <variable>
+      <defaultValue>''</defaultValue>
+      <description>Folder screenshot dari Master</description>
+      <id>716bfc0b-00f6-4e16-8414-0826275262ce</id>
+      <masked>false</masked>
+      <name>screenshotDir</name>
+   </variable>
+   <variable>
+      <defaultValue>null</defaultValue>
+      <description>AtomicInteger counter urutan screenshot dari Master</description>
+      <id>88c2c492-0566-476c-bcf5-663577d8b940</id>
+      <masked>false</masked>
+      <name>screenshotCounter</name>
+   </variable>
+</TestCaseEntity>

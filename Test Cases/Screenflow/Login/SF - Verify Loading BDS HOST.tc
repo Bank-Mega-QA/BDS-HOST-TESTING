@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Screen Flow (opsional): verifikasi pop-up 'Loading... Please Wait' setelah klik MASUK. Di-skip tanpa error jika server merespons terlalu cepat.</description>
+   <name>SF - Verify Loading BDS HOST</name>
+   <tag>Screenflow,Login,BDS-HOST</tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>c9e1a3b5-9d0f-4ac7-8c8d-8e9fa0b1c2d1</testCaseGuid>
+   <variable>
+      <defaultValue>'invalid'</defaultValue>
+      <description>Modal hasil yang diharapkan setelah loading: 'invalid' atau 'success'</description>
+      <id>d0f2b4c6-0e1a-4bd8-9d9e-9fa0b1c2d3e1</id>
+      <masked>false</masked>
+      <name>expectedResult</name>
+   </variable>
+   <variable>
+      <defaultValue>''</defaultValue>
+      <description>Folder screenshot dari Master</description>
+      <id>e1a3c5d7-1f2b-4ce9-8eaf-a0b1c2d3e4f1</id>
+      <masked>false</masked>
+      <name>screenshotDir</name>
+   </variable>
+   <variable>
+      <defaultValue>null</defaultValue>
+      <description>AtomicInteger counter urutan screenshot dari Master</description>
+      <id>f2b4d6e8-2a3c-4dfa-9fb0-b1c2d3e4f5a1</id>
+      <masked>false</masked>
+      <name>screenshotCounter</name>
+   </variable>
+</TestCaseEntity>

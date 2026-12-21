@@ -53,6 +53,35 @@ public class ModalHelper {
     }
 
     /**
+     * Menunggu modal sementara (misal: 'Loading... Please Wait') secara opsional.
+     * Polling berhenti begitu modal sementara ATAU modal hasil muncul, jadi tidak menunggu sia-sia
+     * saat server merespons terlalu cepat. Tidak pernah membuat test gagal.
+     *
+     * @param transientModal Modal sementara yang mungkin hanya tampil sekejap
+     * @param resultModal Modal hasil akhir yang menandakan modal sementara sudah lewat
+     * @param timeout Batas waktu polling (detik)
+     * @return true jika modal sementara sempat tertangkap terlihat di layar
+     */
+    @Keyword
+    static boolean waitOptionalTransientModal(TestObject transientModal, TestObject resultModal, int timeout = 10) {
+        if (transientModal == null) return false
+        List<TestObject> anchors = [transientModal]
+        if (resultModal != null) anchors << resultModal
+
+        TestObject first = WaitUtil.waitForAnyElement(anchors, timeout)
+        boolean caught = first != null &&
+                         first.getObjectId() == transientModal.getObjectId() &&
+                         WebUI.verifyElementVisible(transientModal, FailureHandling.OPTIONAL)
+
+        if (caught) {
+            KeywordUtil.logInfo("ℹ️ [OPTIONAL] Modal sementara '${transientModal.getObjectId()}' tertangkap di layar.")
+        } else {
+            KeywordUtil.logInfo("ℹ️ [OPTIONAL] Modal sementara dilewati karena respons server cepat.")
+        }
+        return caught
+    }
+
+    /**
      * Menunggu dan mengklik tombol konfirmasi pada Modal Web / SweetAlert (e.g. Tombol "OK", "Tutup", "Ya").
      */
     @Keyword
