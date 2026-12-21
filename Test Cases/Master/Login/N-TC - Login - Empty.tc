@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Negative Test Case Login Normal pada Portal Web BDS HOST dengan Kata Kunci salah beserta validasi pop-up INVALID PASSWORD/ENCRYPTION ALGORITHM dan guard penolakan akses Dashboard.</description>
+   <name>N-TC - Login - Empty</name>
+   <tag>Negative,BDS-HOST,Login</tag>
+   <integratedEntity>
+      <productName>TESTOPS</productName>
+      <properties>
+         <entry>
+            <key>lastModifiedByName</key>
+            <value>Ningning</value>
+         </entry>
+         <entry>
+            <key>lastModifiedByUuid</key>
+            <value>4f05f5cf-846b-48a1-9601-b3a654832572</value>
+         </entry>
+      </properties>
+      <type>TESTCASE</type>
+   </integratedEntity>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>a5786cba-0d1a-424c-bd42-e696be41189c</testCaseGuid>
+</TestCaseEntity>

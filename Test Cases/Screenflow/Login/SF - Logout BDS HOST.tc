@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Screen Flow: klik profile badge di header, klik tombol Logout, lalu verifikasi kembali ke halaman Login BDS HOST.</description>
+   <name>SF - Logout BDS HOST</name>
+   <tag>Screenflow,Logout,BDS-HOST,Positive</tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>7c2e4b90-8a31-4f5d-9c12-6e8b4a1f9d02</testCaseGuid>
+   <variable>
+      <defaultValue>''</defaultValue>
+      <description>Folder screenshot dari Master</description>
+      <id>8d3f5c01-9b42-4e6e-8d23-7f9c5b2a0e12</id>
+      <masked>false</masked>
+      <name>screenshotDir</name>
+   </variable>
+   <variable>
+      <defaultValue>null</defaultValue>
+      <description>AtomicInteger counter urutan screenshot dari Master</description>
+      <id>9e4a6d12-0c53-4f7f-9e34-8a0d6c3b1f22</id>
+      <masked>false</masked>
+      <name>screenshotCounter</name>
+   </variable>
+</TestCaseEntity>

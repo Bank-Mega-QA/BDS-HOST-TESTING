@@ -26,7 +26,7 @@ public class FallbackHandler {
      * @return Nilai kembalian dari action jika berhasil, atau null jika gagal setelah seluruh retry
      */
     @Keyword
-    static <T> T executeWithRetry(int maxAttempts = 3, int delaySeconds = 2, String actionName = "Aksi WebUI", Closure<T> action) {
+    static Object executeWithRetry(int maxAttempts = 3, int delaySeconds = 2, String actionName = "Aksi WebUI", Closure action) {
         int attempt = 0
         Exception lastException = null
 
@@ -34,7 +34,7 @@ public class FallbackHandler {
             attempt++
             try {
                 KeywordUtil.logInfo("🔄 Menjalankan '${actionName}' (Percobaan ${attempt}/${maxAttempts})...")
-                T result = action.call()
+                Object result = action.call()
                 return result
             } catch (Exception e) {
                 lastException = e

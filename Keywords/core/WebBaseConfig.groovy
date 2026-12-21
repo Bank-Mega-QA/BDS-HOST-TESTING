@@ -2,6 +2,7 @@ package core
 
 import com.kms.katalon.core.annotation.Keyword
 import com.kms.katalon.core.configuration.RunConfiguration
+import com.kms.katalon.core.main.TestCaseMain
 import com.kms.katalon.core.util.KeywordUtil
 import internal.GlobalVariable
 
@@ -39,6 +40,11 @@ public class WebBaseConfig {
         String usernameSpv = getGlobalString('G_Username_SPV', 'G_USERNAME_SPV', 'USERNAME_SPV')
         String passwordSpv = getGlobalString('G_Password_SPV', 'G_PASSWORD_SPV', 'PASSWORD_SPV')
 
+        String webUrlBdsHost = getGlobalString('G_BaseURL_BDSHost') ?: 'http://revampbdswebdev.bankmegadev.net:3001/login'
+        String usernameBdsHost = getGlobalString('G_Username_BDSHost', 'G_Username_Staff', 'USERNAME_STAFF')
+        String passwordBdsHost = getGlobalString('G_Password_BDSHost', 'G_Password_Staff', 'PASSWORD_STAFF')
+        String passwordInvalidBdsHost = getGlobalString('G_Password_Invalid_BDSHost') ?: 'Tes'
+
         int delayDuration = getGlobalInt('G_Delay_Duration', DEFAULT_DELAY_SECONDS)
         int timeoutDuration = getGlobalInt('G_Timeout_Duration', DEFAULT_TIMEOUT_SECONDS)
 
@@ -46,15 +52,19 @@ public class WebBaseConfig {
         String screenshotDir = getGlobalString('G_Screenshot_Path', 'G_SCREENSHOT_DIR', DEFAULT_SCREENSHOT_DIR)
 
         return [
-            WEB_URL            : webUrl,
-            USERNAME_STAFF     : usernameStaff,
-            PASSWORD_STAFF     : passwordStaff,
-            USERNAME_SPV       : usernameSpv,
-            PASSWORD_SPV       : passwordSpv,
-            DELAY_DURATION     : delayDuration,
-            TIMEOUT_DURATION   : timeoutDuration,
-            PROJECT_DIR        : projectDir,
-            SCREENSHOT_DIR     : screenshotDir
+            WEB_URL                   : webUrl,
+            USERNAME_STAFF            : usernameStaff,
+            PASSWORD_STAFF            : passwordStaff,
+            USERNAME_SPV              : usernameSpv,
+            PASSWORD_SPV              : passwordSpv,
+            WEB_URL_BDS_HOST          : webUrlBdsHost,
+            USERNAME_BDS_HOST         : usernameBdsHost,
+            PASSWORD_BDS_HOST         : passwordBdsHost,
+            PASSWORD_INVALID_BDS_HOST : passwordInvalidBdsHost,
+            DELAY_DURATION            : delayDuration,
+            TIMEOUT_DURATION          : timeoutDuration,
+            PROJECT_DIR               : projectDir,
+            SCREENSHOT_DIR            : screenshotDir
         ]
     }
 
@@ -78,7 +88,22 @@ public class WebBaseConfig {
     }
 
     private static String getGlobalString(String... keys) {
+        Map<String, Object> profileVars = [:]
+        try {
+            profileVars.putAll(TestCaseMain.getGlobalVariables('default') ?: [:])
+            String activeProfile = RunConfiguration.getExecutionProfile()
+            if (activeProfile) {
+                profileVars.putAll(TestCaseMain.getGlobalVariables(activeProfile) ?: [:])
+            }
+        } catch (Exception ignored) {}
+
         for (String key in keys) {
+            try {
+                if (profileVars.containsKey(key) && profileVars[key] != null) {
+                    String val = profileVars[key].toString().trim()
+                    if (!val.isEmpty()) return val
+                }
+            } catch (Exception ignored) {}
             try {
                 if (GlobalVariable."${key}" != null) {
                     String val = GlobalVariable."${key}".toString().trim()

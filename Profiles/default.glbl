@@ -6,7 +6,7 @@
    <defaultProfile>true</defaultProfile>
    <GlobalVariableEntity>
       <description></description>
-      <initValue>'http://10.14.20.156:3000/bankmega'</initValue>
+      <initValue>'http://revampbdswebdev.bankmegadev.net:3001/login'</initValue>
       <name>G_BaseURL</name>
       <protected>false</protected>
       <valueType>STRING</valueType>
@@ -41,7 +41,7 @@
    </GlobalVariableEntity>
    <GlobalVariableEntity>
       <description></description>
-      <initValue>'/Screenshot/'</initValue>
+      <initValue>'Screenshot'</initValue>
       <name>G_Screenshot_Path</name>
       <protected>false</protected>
       <valueType>STRING</valueType>
@@ -78,6 +78,34 @@
       <description></description>
       <initValue>''</initValue>
       <name>G_Password_SPV</name>
+      <protected>false</protected>
+      <valueType>STRING</valueType>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>URL Portal Web BDS HOST (UAT)</description>
+      <initValue>'http://revampbdswebdev.bankmegadev.net:3001/login'</initValue>
+      <name>G_BaseURL_BDSHost</name>
+      <protected>false</protected>
+      <valueType>STRING</valueType>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>NIP Valid Staff BDS HOST</description>
+      <initValue>'UATSTAFF5'</initValue>
+      <name>G_Username_BDSHost</name>
+      <protected>false</protected>
+      <valueType>STRING</valueType>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>Kata Kunci Valid Staff BDS HOST</description>
+      <initValue>'Bankmega6$'</initValue>
+      <name>G_Password_BDSHost</name>
+      <protected>false</protected>
+      <valueType>STRING</valueType>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>Kata Kunci Invalid untuk Negative Test BDS HOST</description>
+      <initValue>'Tes'</initValue>
+      <name>G_Password_Invalid_BDSHost</name>
       <protected>false</protected>
       <valueType>STRING</valueType>
    </GlobalVariableEntity>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Screen Flow: input NIP dan Kata Kunci pada halaman Login BDS HOST, screenshot, lalu klik MASUK.</description>
+   <name>SF - Input Kredensial BDS HOST</name>
+   <tag>Screenflow,Login,BDS-HOST</tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>d4f6b8c0-4e5a-4b72-9d3e-3f4a5b6c7d81</testCaseGuid>
+   <variable>
+      <defaultValue>''</defaultValue>
+      <description>NIP yang diinput</description>
+      <id>e5a7c9d1-5f6b-4c83-8e4f-4a5b6c7d8e91</id>
+      <masked>false</masked>
+      <name>nip</name>
+   </variable>
+   <variable>
+      <defaultValue>''</defaultValue>
+      <description>Kata Kunci yang diinput</description>
+      <id>f6b8d0e2-6a7c-4d94-9f5a-5b6c7d8e9fa1</id>
+      <masked>false</masked>
+      <name>password</name>
+   </variable>
+   <variable>
+      <defaultValue>''</defaultValue>
+      <description>Folder screenshot dari Master</description>
+      <id>a7c9e1f3-7b8d-4ea5-8a6b-6c7d8e9fa0b1</id>
+      <masked>false</masked>
+      <name>screenshotDir</name>
+   </variable>
+   <variable>
+      <defaultValue>null</defaultValue>
+      <description>AtomicInteger counter urutan screenshot dari Master</description>
+      <id>b8d0f2a4-8c9e-4fb6-9b7c-7d8e9fa0b1c1</id>
+      <masked>false</masked>
+      <name>screenshotCounter</name>
+   </variable>
+</TestCaseEntity>

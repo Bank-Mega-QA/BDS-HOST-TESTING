@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Screen Flow: buka browser ke portal BDS HOST, validasi form login (NIP, Kata Kunci, MASUK), lalu screenshot.</description>
+   <name>SF - Buka Web BDS HOST</name>
+   <tag>Screenflow,Login,BDS-HOST</tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>a1c3e5f7-1b2d-4e6f-8a9b-0c1d2e3f4a51</testCaseGuid>
+   <variable>
+      <defaultValue>''</defaultValue>
+      <description>Folder screenshot dari Master (ScreenshotHelper.getScreenshotDirectory)</description>
+      <id>b2d4f6a8-2c3e-4f50-9b1c-1d2e3f4a5b61</id>
+      <masked>false</masked>
+      <name>screenshotDir</name>
+   </variable>
+   <variable>
+      <defaultValue>null</defaultValue>
+      <description>AtomicInteger counter urutan screenshot dari Master</description>
+      <id>c3e5a7b9-3d4f-4a61-8c2d-2e3f4a5b6c71</id>
+      <masked>false</masked>
+      <name>screenshotCounter</name>
+   </variable>
+</TestCaseEntity>

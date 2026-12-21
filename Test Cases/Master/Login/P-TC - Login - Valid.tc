@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description></description>
+   <name>P-TC - Login - Valid</name>
+   <tag></tag>
+   <integratedEntity>
+      <productName>TESTOPS</productName>
+      <properties>
+         <entry>
+            <key>lastModifiedByName</key>
+            <value>Ningning</value>
+         </entry>
+         <entry>
+            <key>lastModifiedByUuid</key>
+            <value>4f05f5cf-846b-48a1-9601-b3a654832572</value>
+         </entry>
+      </properties>
+      <type>TESTCASE</type>
+   </integratedEntity>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>bca78c9d-26d5-45ef-bada-c5ad4ef4b318</testCaseGuid>
+</TestCaseEntity>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Screen Flow: verifikasi pop-up error login BDS HOST (default 'INVALID PASSWORD/ENCRYPTION ALGORITHM'), screenshot, lalu tutup pop-up dengan OK.</description>
+   <name>SF - Verify Login Gagal BDS HOST</name>
+   <tag>Screenflow,Login,BDS-HOST,Negative</tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>a3c5e7f9-3b4d-4e0b-8ac1-c2d3e4f5a6b1</testCaseGuid>
+   <variable>
+      <defaultValue>'INVALID PASSWORD/ENCRYPTION ALGORITHM'</defaultValue>
+      <description>Teks pesan error yang diharapkan (contains)</description>
+      <id>b4d6f8a0-4c5e-4f1c-9bd2-d3e4f5a6b7c1</id>
+      <masked>false</masked>
+      <name>expectedMessage</name>
+   </variable>
+   <variable>
+      <defaultValue>''</defaultValue>
+      <description>Folder screenshot dari Master</description>
+      <id>c5e7a9b1-5d6f-4a2d-8ce3-e4f5a6b7c8d1</id>
+      <masked>false</masked>
+      <name>screenshotDir</name>
+   </variable>
+   <variable>
+      <defaultValue>null</defaultValue>
+      <description>AtomicInteger counter urutan screenshot dari Master</description>
+      <id>d6f8b0c2-6e7a-4b3e-9df4-f5a6b7c8d9e1</id>
+      <masked>false</masked>
+      <name>screenshotCounter</name>
+   </variable>
+</TestCaseEntity>
